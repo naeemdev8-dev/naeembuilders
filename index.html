@@ -1115,7 +1115,7 @@ const T = {
       opts: ['Building on my plot', 'Buying a house', 'Investing in a project', 'Renovation', 'Something else'],
       needName: 'Please write your name.', needWa: 'The WhatsApp number is not set yet.',
       k: {phone: 'Phone', whatsapp: 'WhatsApp', email: 'Email', office: 'Office', hours: 'Hours'}, map: 'Open in Maps', copy: 'Copy', copied: 'Copied', chat: 'Chat', missing: 'Not added yet'},
-    footer: {tag: 'Homes and buildings, built right and in the open.', links: 'Explore', reach: 'Reach us', team: 'Our team', rights: 'All rights reserved.'},
+    footer: {tag: 'Quality you can see. Homes and buildings in Gujranwala.', links: 'Explore', reach: 'Reach us', team: 'Our team', rights: 'All rights reserved.'},
     wa: {hello: 'Hello {co},', me: 'I am {n}', ph: ', my number is {p}', int: 'I am interested in: {i}.', est: 'I used your cost calculator: {m}, {f}, {k}. Covered area about {a} sq ft. Estimate {lo} to {hi}. Please share an exact quote.', estL: 'I used your labour-rate calculator: {m}, {f}, {k}. Covered area about {a} sq ft at Rs {r} per sq ft, labour cost about {t}. Please share your labour rate.', proj: 'I would like to know more about your project {p}.', plan: 'I am interested in your sample {s} house plan with a {e} front elevation. Please share the details.',
       fab: 'I saw your website and would like to talk about a building project.'}
   },
@@ -1200,7 +1200,7 @@ const T = {
       opts: ['اپنے پلاٹ پر تعمیر', 'گھر خریدنا', 'کسی منصوبے میں سرمایہ کاری', 'تزئین و آرائش', 'کچھ اور'],
       needName: 'براہِ کرم اپنا نام لکھیں۔', needWa: 'واٹس ایپ نمبر ابھی شامل نہیں کیا گیا۔',
       k: {phone: 'فون', whatsapp: 'واٹس ایپ', email: 'ای میل', office: 'دفتر', hours: 'اوقات'}, map: 'نقشے میں کھولیں', copy: 'کاپی', copied: 'کاپی ہو گیا', chat: 'چیٹ', missing: 'ابھی شامل نہیں'},
-    footer: {tag: 'گھر اور عمارتیں، درست تعمیر اور مکمل شفافیت کے ساتھ۔', links: 'صفحات', reach: 'رابطہ', team: 'ہماری ٹیم', rights: 'جملہ حقوق محفوظ ہیں۔'},
+    footer: {tag: 'معیار جو نظر آئے۔ گوجرانوالہ میں گھر اور عمارتیں۔', links: 'صفحات', reach: 'رابطہ', team: 'ہماری ٹیم', rights: 'جملہ حقوق محفوظ ہیں۔'},
     wa: {hello: 'السلام علیکم {co}،', me: 'میرا نام {n} ہے', ph: '، میرا نمبر {p} ہے', int: 'مجھے دلچسپی ہے: {i}۔', est: 'میں نے آپ کا لاگت کیلکولیٹر استعمال کیا: {m}، {f}، {k}۔ کورڈ ایریا تقریباً {a} مربع فٹ۔ تخمینہ {lo} سے {hi}۔ براہِ کرم درست قیمت بتائیں۔', estL: 'میں نے آپ کا لیبر ریٹ کیلکولیٹر استعمال کیا: {m}، {f}، {k}۔ کورڈ ایریا تقریباً {a} مربع فٹ، {r} روپے فی مربع فٹ، لیبر کی لاگت تقریباً {t}۔ براہِ کرم اپنا لیبر ریٹ بتائیں۔', proj: 'میں آپ کے منصوبے {p} کے بارے میں مزید جاننا چاہتا ہوں۔', plan: 'مجھے آپ کے {s} کے نمونہ نقشے اور {e} ایلیویشن میں دلچسپی ہے۔ براہِ کرم تفصیل بتائیں۔',
       fab: 'میں نے آپ کی ویب سائٹ دیکھی ہے اور ایک تعمیراتی منصوبے کے بارے میں بات کرنا چاہتا ہوں۔'}
   }
@@ -3568,132 +3568,6 @@ capUse('user').then(async u => {
   if (can && !st.canEdit) { st.canEdit = true; const y = scrollY; render(); scrollTo(0, y); }
 });
 capUse('downloads').then(d => { if (d && !st.dl) { st.dl = true; if ($('#mk-out')) refreshMk(false); } });
-})();
-</script>
-<script id="nb-photos" type="application/json">' + photos + '<\/script>\n</body>\n</html>\n';
-}
-// publish only the website page, so these books stay; if that form is not available here, publish the page whole
-async function publishSite(html) {
-  const c = window.claude, art = c && typeof c.use === 'function' ? await Promise.resolve(c.use('artifact')).catch(() => null) : null;
-  if (!art) throw {code: 'not_granted'};
-  try { return await art.publish({'index.html': {content: html, contentType: 'text/html'}}); }
-  catch (e) { if (e && (e.code === 'capability_disabled' || e.code === 'capability_removed')) return await art.publish(html); throw e; }
-}
-const SITE_ERR = {conflict: 'The website changed a moment ago and is reloading. Try again once it has reloaded.', not_writer: 'This account can view the website but not change it.',
-  not_granted: 'Saving to the website is not available here. Open it in claude.ai while signed in as the owner.', capability_disabled: 'Saving to the website is not available here. Open it in claude.ai while signed in as the owner.',
-  too_large: 'The website page is too large to save.', rate_limited: 'Saved too often in a short time. Wait a minute, then try again.'};
-const todayTxt = () => { try { return new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Karachi'}).format(new Date()); } catch (e) { return new Date().toDateString().slice(4); } };
-function newPassword() { const a = 'abcdefghjkmnpqrstuvwxyz23456789', r = crypto.getRandomValues(new Uint8Array(10)); const s = [...r].map(x => a[x % a.length]).join(''); return s.slice(0, 5) + '-' + s.slice(5); }
-async function saveSiteLogin(pid, off) {
-  const p = derived().idx.p[pid]; if (!p || !p.siteId || !isAdmin() || WS.busy || WS.state !== 'ok') return;
-  const sp = siteProjects().find(x => x.id === p.siteId); if (!sp) return;
-  const idRaw = String(($('#sl_id') || {}).value || '').trim(), pwRaw = String(($('#sl_pw') || {}).value || '').trim();
-  const vault = JSON.parse(JSON.stringify(WS.vault || {}));
-  if (!off) {
-    const nid = normId(idRaw);
-    if (!nid) return toast('Enter a project ID for the client.');
-    if (!/^[a-z0-9-]+$/.test(nid)) return toast('The project ID can use only letters, numbers and dashes.');
-    const clash = siteProjects().find(x => x.id !== sp.id && ((vault[x.id] && normId(vault[x.id].id) === nid) || (x.login && normId(x.login.id) === nid)));
-    if (clash) return toast(`“${clash.name}” already uses that project ID. Choose another.`);
-    if (normPw(pwRaw).length < 8) return toast('The password needs at least 8 characters.');
-    vault[sp.id] = Object.assign({client: '', rate: '', area: '', agreed: '', payments: [], extras: [], note: ''}, vault[sp.id] || {}, {id: idRaw, password: pwRaw});
-  } else delete vault[sp.id];
-  WS.busy = true; schedule();
-  try {
-    if (!crypto || !crypto.subtle) throw new Error('This browser cannot lock client logins. Try a newer browser.');
-    await db.doc('vault/projects').set({projects: vault, saved: nowIso()});
-    WS.vault = vault;
-    const data = JSON.parse(JSON.stringify(WS.data)), q = data.projects.find(x => x.id === sp.id);
-    if (off) delete q.login;
-    else {
-      const v = vault[sp.id], acct = {client: v.client || '', rate: Number(v.rate) || 0, area: Number(v.area) || 0, agreed: Number(v.agreed) || 0, payments: v.payments || [], extras: v.extras || [], note: v.note || '', updated: todayTxt()};
-      q.login = Object.assign({id: v.id}, await sealJSON(acct, normPw(v.password)));
-    }
-    await publishSite(siteDoc(data));
-    WS.data = data; S.ui.sl = null; if (NBS()) NBS().setSite(data);
-    await audit({action: 'edit', entity: 'project', entityId: pid, label: `${sp.name}: client login ${off ? 'turned off' : 'saved'} on the website`});
-    toast(off ? 'Client login turned off on the website.' : 'Saved. The client can log in on the website with this ID and password.');
-  } catch (e) { toast(SITE_ERR[e && e.code] || (e && e.message) || 'The client login could not be saved. Try again.'); }
-  finally { WS.busy = false; schedule(); }
-}
-document.addEventListener('input', e => {
-  const el = e.target; if (!el || (el.id !== 'sl_id' && el.id !== 'sl_pw')) return;
-  const pid = el.dataset.pid; if (!S.ui.sl || S.ui.sl.pid !== pid) S.ui.sl = {pid};
-  S.ui.sl[el.id] = el.value;
-});
-
-/* ---------- boot ---------- */
-// read one list once (on opening, and after a save so the screen is right even without live updates)
-function readCol(col) {
-  if (!db || !COLS.includes(col)) return;
-  db.collection(col).get().then(snap => {
-    S[col] = snap.docs.map(x => Object.assign({}, x.data(), {id: x.id}));
-    S.loaded.add(col); S.ver++; schedule();
-  }).catch(err => { S.loadErr = Object.assign({}, S.loadErr, {[col]: (err && err.code) || 'error'}); schedule(); });
-}
-function onDbErr(where, err) {
-  console.warn('Store listener stopped', where, err);
-  if (err && err.code === 'revoked') { S.dbState = 'revoked'; schedule(); return; }
-  toast('Live updates paused. Reload the page to reconnect.');
-}
-async function boot() {
-  render();
-  const c = window.claude;
-  if (!c || typeof c.use !== 'function') { S.dbState = 'none'; render(); return; }
-  const got = await Promise.all(['db', 'user', 'assets', 'downloads', 'room'].map(n => c.use(n).catch(() => null)));
-  [db, userCap, assets, downloads, room] = got;
-  if (!db) { S.dbState = 'none'; render(); return; }
-  if (userCap) {
-    const me = await userCap.me();
-    S.meId = me.id;
-    if (me.id && me.name) S.names[me.id] = me.name;
-    let w = null;
-    try { w = await userCap.can('data.write'); } catch (e) { w = null; }
-    if (me.isOwner || me.canEdit) S.role = 'admin';
-    else if (w === true) S.role = 'accountant';
-    else if (w === false) S.role = 'viewer';
-    else {
-      // The platform said nothing about this person (an outside guest, for one): staff can read the books' marker, clients cannot.
-      let staff = false;
-      try { staff = (await db.doc('meta/books').get()).exists; } catch (e) { staff = false; }
-      S.role = staff ? 'accountant' : 'viewer';
-    }
-  } else S.role = 'accountant';
-  S.dbState = 'ok';
-  if (S.role === 'viewer') {
-    // A client: only their own report, never the books.
-    S.mode = 'client';
-    if (S.meId) db.doc('portal/' + S.meId).onSnapshot(snap => {
-      S.myPortal = snap.exists ? snap.data() : null;
-      if (room) { try { room.presence({want: S.myPortal ? null : 'access'}); } catch (e) { /* room unavailable */ } }
-      schedule();
-    }, err => { S.myPortal = null; onDbErr('portal', err); });
-    else S.myPortal = null;
-    render();
-    return;
-  }
-  db.collection('portal').onSnapshot(snap => { S.portal = snap.docs.map(x => Object.assign({}, x.data(), {id: x.id})); S.portalLoaded = true; schedule(); }, err => onDbErr('portal', err));
-  if (room && S.role === 'admin') {
-    try { room.onPeers(peers => { S.waiting = peers.filter(p => p.kind === 'viewer' && !p.isMe && p.by && p.presence && p.presence.want === 'access'); schedule(); }); } catch (e) { /* room unavailable */ }
-  }
-  if (S.role === 'admin') db.doc('meta/books').get().then(m => { if (!m.exists) return db.doc('meta/books').set({createdAt: nowIso(), note: 'Marks these books; staff can read it, clients cannot.'}); }).catch(() => {});
-  for (const col of COLS) {
-    db.collection(col).onSnapshot(snap => {
-      S[col] = snap.docs.map(x => Object.assign({}, x.data(), {id: x.id}));
-      S.loaded.add(col); S.live = true; S.ver++; schedule();
-    }, err => onDbErr(col, err));
-  }
-  // one read of each list as well, so the books open even when live updates are slow to start
-  for (const col of COLS) readCol(col);
-  db.collection('portal').get().then(snap => { if (S.portalLoaded) return; S.portal = snap.docs.map(x => Object.assign({}, x.data(), {id: x.id})); S.portalLoaded = true; schedule(); }).catch(() => {});
-  db.doc('settings/main').get().then(s => { if (S.settings && Object.keys(S.settings).length) return; S.settings = s.exists ? Object.assign({}, s.data()) : {}; S.ver++; schedule(); }).catch(() => {});
-  db.collection('audit').orderBy('at', 'desc').limit(400).get().then(snap => { if (S.audit.length) return; S.audit = snap.docs.map(x => Object.assign({}, x.data(), {id: x.id})); S.ver++; schedule(); }).catch(() => {});
-  setTimeout(() => { if (S.loaded.size < COLS.length) { S.slow = true; schedule(); } }, 12000);
-  db.collection('audit').orderBy('at', 'desc').limit(400).onSnapshot(snap => { S.audit = snap.docs.map(x => Object.assign({}, x.data(), {id: x.id})); S.ver++; schedule(); }, err => onDbErr('audit', err));
-  db.doc('settings/main').onSnapshot(s => { S.settings = s.exists ? Object.assign({}, s.data()) : {}; S.ver++; schedule(); }, err => onDbErr('settings', err));
-  render();
-}
-boot();
 })();
 </script>
 <script id="nb-photos" type="application/json">{"gt1":"images/images/gt1.webp","gt2":"images/images/gt2.webp","gc1":"images/images/gc1.webp","kb1":"images/images/kb1.webp","kb2":"images/images/kb2.webp","kb3":"images/images/kb3.webp","kb4":"images/images/kb4.webp","kb5":"images/images/kb5.webp","kb6":"images/images/kb6.webp","kb7":"images/images/kb7.webp","kb8":"images/images/kb8.webp","tm-naeem":"images/images/tm-naeem.webp","tm-ashraf":"images/images/tm-ashraf.webp"}</script>
