@@ -1,0 +1,30 @@
+{
+ "name": "Naeem Books",
+ "short_name": "Naeem Books",
+ "description": "Private: opens the Naeem Builders account books.",
+ "id": "/books",
+ "start_url": "books",
+ "scope": "books",
+ "icons": [
+  {
+   "src": "books-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "books-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "books-icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "display": "standalone",
+ "background_color": "#13243A",
+ "theme_color": "#13243A",
+ "lang": "en"
+}

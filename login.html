@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Naeem Builders Login</title>
+<meta name="description" content="For clients whose house Naeem Builders is building: see progress, payments and the balance.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://naeembuilders.naeemdev8.workers.dev/login">
+<link rel="icon" type="image/png" href="login-icon-192.png">
+<link rel="apple-touch-icon" href="login-apple-touch-icon.png">
+<link rel="manifest" href="login.webmanifest">
+<meta name="theme-color" content="#13243A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NB Login">
+<meta name="nb-install" content="Naeem Builders Login">
+<meta property="og:title" content="Naeem Builders Login">
+<meta property="og:description" content="For clients whose house we are building.">
+<meta property="og:image" content="https://naeembuilders.naeemdev8.workers.dev/login-icon-512.png">
+<script src="install.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>:root{--navy:#13243A; --navy-2:#1A3150; --navy-3:#24406A; --on-navy:#F2F5FA; --on-navy-2:#A9B8CC; --navy-line:rgb(255 255 255 / .12);
+  --amber:#F2A900; --amber-ink:#1A1300; --amber-soft:#FCEBC0; --amber-text:#8A5E00;
+  --paper:#F3F5F8; --surface:#FFFFFF; --surface-2:#EDF0F5; --ink:#13243A; --ink-2:#44526A; --ink-3:#6B778C; --line:#D5DBE4; --line-2:#E4E8EE;
+  --good:#1D7548; --good-soft:#DCEFE3; --info:#2C5F9E; --info-soft:#DDE7F4; --bad:#B0392A; --bad-soft:#F5DDD9; --focus:#2D6CDF;
+  --d-ink:#13243A; --d-ink-2:#5D6B82; --d-wall:#FFFFFF; --d-glass:#DCE6F2; --d-grid:#E3E8EF; --d-solid:#FFFFFF; --d-brick:#EEF1F5; --d-glow:#F2A900;
+  --shadow:0 1px 2px rgb(19 36 58 / .06), 0 10px 30px rgb(19 36 58 / .10);
+  --f-logo:"Archivo Black","Arial Black",Impact,system-ui,sans-serif;
+  --f-display:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --f-ur:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Urdu Typesetting",serif;
+  --r:8px; --wrap:1200px;
+  --wa:#13924A; --wa-ink:#FFFFFF;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--navy:#0C1828; --navy-2:#13223A; --navy-3:#1D3556; --on-navy:#EEF2F8; --on-navy-2:#9FB0C6; --navy-line:rgb(255 255 255 / .10);
+  --amber:#F4B323; --amber-ink:#1A1300; --amber-soft:#3A2E12; --amber-text:#F0C060;
+  --paper:#0F1622; --surface:#16202F; --surface-2:#1C2839; --ink:#E7ECF3; --ink-2:#B0BCCB; --ink-3:#8492A6; --line:#2B3950; --line-2:#223046;
+  --good:#5BC48C; --good-soft:#16332A; --info:#86B1EA; --info-soft:#1C2B3E; --bad:#EE8676; --bad-soft:#3D201C; --focus:#7AA7FF;
+  --d-ink:#C9D5E6; --d-ink-2:#8C9BB2; --d-wall:#1C2839; --d-glass:#24364F; --d-grid:#1F2B3D; --d-solid:#16202F; --d-brick:#1C2839; --d-glow:#F4B323;
+  --shadow:0 1px 2px rgb(0 0 0 / .4), 0 10px 30px rgb(0 0 0 / .45);
+  color-scheme:dark;}}
+:root[data-theme="dark"]{--navy:#0C1828; --navy-2:#13223A; --navy-3:#1D3556; --on-navy:#EEF2F8; --on-navy-2:#9FB0C6; --navy-line:rgb(255 255 255 / .10);
+  --amber:#F4B323; --amber-ink:#1A1300; --amber-soft:#3A2E12; --amber-text:#F0C060;
+  --paper:#0F1622; --surface:#16202F; --surface-2:#1C2839; --ink:#E7ECF3; --ink-2:#B0BCCB; --ink-3:#8492A6; --line:#2B3950; --line-2:#223046;
+  --good:#5BC48C; --good-soft:#16332A; --info:#86B1EA; --info-soft:#1C2B3E; --bad:#EE8676; --bad-soft:#3D201C; --focus:#7AA7FF;
+  --d-ink:#C9D5E6; --d-ink-2:#8C9BB2; --d-wall:#1C2839; --d-glass:#24364F; --d-grid:#1F2B3D; --d-solid:#16202F; --d-brick:#1C2839; --d-glow:#F4B323;
+  --shadow:0 1px 2px rgb(0 0 0 / .4), 0 10px 30px rgb(0 0 0 / .45);
+  color-scheme:dark;}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+p{margin:0}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:760px){.wrap{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}}
+.draft .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding-block:9px}
+.draft button{background:none;border:1px solid var(--ink-3);border-radius:6px;padding:3px 10px;cursor:pointer;font-size:13px}
+.top{position:sticky;top:0;z-index:40;background:var(--navy);color:var(--on-navy);border-bottom:1px solid var(--navy-line);padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:72px}
+.top-acts{display:flex;align-items:center;gap:10px}
+.lang{display:flex;padding:3px;border-radius:8px;background:var(--navy-2)}
+.lang button{background:none;border:0;color:var(--on-navy-2);padding:4px 10px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:500}
+.lang button[aria-pressed="true"]{background:var(--navy-3);color:var(--on-navy)}
+.lang .ur{font-family:var(--f-ur);font-size:14px;line-height:1.2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:var(--r);border:1px solid transparent;
+  font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap;line-height:1.2}
+.btn svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn.amber{background:var(--amber);color:var(--amber-ink)}
+.btn.amber:hover{filter:brightness(1.05)}
+.btn.ghost-dark{border-color:rgb(255 255 255 / .28);color:var(--on-navy);background:transparent}
+.btn.ghost-dark:hover{border-color:var(--on-navy)}
+.btn.line{border-color:var(--line);background:var(--surface);color:var(--ink)}
+.btn.line:hover{border-color:var(--ink-3)}
+.btn.small{min-height:36px;padding:7px 12px;font-size:14px}
+@media (max-width:1140px){.top-acts{margin-inline-start:auto}}
+.eyebrow{display:flex;align-items:center;gap:10px;font:500 12.5px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--amber);flex:none}
+.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));padding-block:0}
+:root[dir="rtl"] .btrack i{transform-origin:right center}
+.btn.sq{width:36px;padding:0}
+.btn.sq[aria-pressed="true"]{background:var(--navy-3);border-color:var(--amber);color:var(--amber)}
+:root[lang="ur"] .stamp-h{font-family:var(--f-ur);letter-spacing:0;font-size:14px;padding:2px 9px}
+.seg button{border:0;background:none;color:var(--ink-2);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:14px;font-weight:500;min-height:34px}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgb(19 36 58 / .16)}
+@media (prefers-reduced-motion:no-preference){#plans-body .draw{animation:plIn .35s ease-out}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:36px}
+.sec-head .t{display:flex;flex-direction:column;gap:12px;max-width:62ch}
+.sec-head h2{font:700 clamp(32px,4.2vw,50px)/1.02 var(--f-display)}
+.sec-head p{color:var(--ink-2);font-size:17px}
+.filters button{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px;font-weight:500}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.meta-row{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--ink-2)}
+.meta-row span{display:inline-flex;align-items:center;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;font:500 12.5px/1 var(--f-body);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.ongoing{background:var(--amber-soft);color:var(--amber-text)}
+.pill.completed{background:var(--good-soft);color:var(--good)}
+.pill.upcoming{background:var(--info-soft);color:var(--info)}
+.ctag{display:inline-flex;align-items:center;font:600 12px/1 var(--f-body);padding:6px 9px;border-radius:4px;background:var(--navy);color:var(--amber);white-space:nowrap;letter-spacing:.02em}
+:root[lang="ur"] .ctag{font-family:var(--f-ur);line-height:1.7;padding:1px 9px;letter-spacing:0}
+.lnote{font-size:15px;color:var(--ink-2);background:var(--paper);border:1px solid var(--line-2);border-inline-start:3px solid var(--amber);border-radius:6px;padding:12px 14px}
+.prog{display:flex;flex-direction:column;gap:6px}
+.prog .row{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2)}
+.prog .row b{color:var(--ink);font-weight:600}
+.prog .track{height:6px;background:var(--line-2);border-radius:3px;overflow:hidden}
+.prog .fill{height:100%;background:var(--amber);border-radius:0 3px 3px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:14.5px;font-weight:500;cursor:pointer}
+.chips input:checked+span{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.chips input:focus-visible+span{outline:2px solid var(--focus);outline-offset:2px}
+.chips small{font-weight:400;color:inherit;opacity:.75;margin-inline-start:6px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label{font-weight:600;font-size:14px}
+input[type=text],input[type=tel],input[type=number],input[type=password],input[type=email],select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.check{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2);cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--amber)}
+.chips.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.chips.modes span{width:100%;min-height:54px;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;font-size:16px;font-weight:600}
+.chips.modes small{margin:0;font-size:13px}
+:root[lang="ur"] .lstages li b{font-family:var(--f-display)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.err{color:var(--bad);font-size:14px}
+footer{background:var(--navy);color:var(--on-navy-2);padding-block:48px calc(28px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:flex;flex-direction:column;gap:30px}
+footer h4{font:500 12px/1.3 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--on-navy);margin-bottom:12px}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+footer a{color:var(--on-navy-2);text-decoration:none}
+footer a:hover{color:var(--on-navy)}
+footer .team{border-top:1px solid var(--navy-line);padding-top:26px}
+.person img{width:72px;height:72px;flex:none;border-radius:50%;object-fit:cover;border:2px solid var(--amber);padding:2px;background:var(--navy)}
+:root[lang="ur"] .person .pn,:root[lang="ur"] .person .pr{font-family:var(--f-ur);letter-spacing:0;text-transform:none;line-height:1.6}
+:root[lang="ur"] .pv-cap{font-family:var(--f-ur);direction:rtl}
+.thumbs .th img{width:100%;height:100%;object-fit:cover}
+.specs{align-self:start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-radius:8px;overflow:hidden;align-content:start}
+.specs div{background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.specs div:last-child:nth-child(odd){grid-column:1 / -1}
+.specs dt{font:500 11.5px/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.specs dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line-2);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+th{font:500 11.5px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);text-align:start;padding:10px 14px;background:var(--surface-2);white-space:nowrap}
+td{padding:11px 14px;border-top:1px solid var(--line-2)}
+td.num,th.num{text-align:end}
+:root[lang="ur"] body{font-family:var(--f-ur);line-height:2.05}
+:root[lang="ur"] h1,:root[lang="ur"] h2,:root[lang="ur"] h3,:root[lang="ur"] .btn,:root[lang="ur"] .eyebrow,:root[lang="ur"] .k,:root[lang="ur"] .lab,:root[lang="ur"] dt,:root[lang="ur"] th,:root[lang="ur"] footer h4,:root[lang="ur"] .pill,:root[lang="ur"] .stat b{font-family:var(--f-ur);letter-spacing:0;text-transform:none}
+:root[lang="ur"] .sec-head h2{font-size:clamp(28px,3.4vw,40px);line-height:1.7}
+:root[lang="ur"] .btn{line-height:1.9;padding-block:6px}
+:root[lang="ur"] .num,:root[lang="ur"] .big,:root[lang="ur"] .exact,:root[lang="ur"] .ogrid b{font-family:var(--f-display);direction:ltr;unicode-bidi:isolate}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.bphoto img{width:100%;height:100%;object-fit:cover;object-position:50% 36%}
+.scrl button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.scrl button:hover{border-color:var(--ink-3)}
+:root[dir="rtl"] .scrl [data-d="1"] svg{transform:scaleX(-1)}
+:root[dir="rtl"] .scrl [data-d="-1"] svg{transform:none}
+.pband .eyebrow{color:var(--on-navy-2)}
+.pband .sec-head p{color:var(--on-navy-2)}
+.pband .scrl button{background:var(--navy-2);border-color:var(--navy-line);color:var(--on-navy)}
+.pband .scrl button:hover{border-color:var(--on-navy-2)}
+.stepper button{width:40px;height:38px;border:0;border-radius:7px;background:var(--surface);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 1px 2px rgb(19 36 58 / .1)}
+.stepper button:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+.chips.tog span{min-height:40px}
+.chips.tog input:checked+span::before{content:"✓";margin-inline-end:6px;font-weight:700}
+:root[lang="ur"] .stepper .sl{line-height:1.9}
+.acct{display:flex;flex-direction:column;gap:22px}
+.acct-hd{display:flex;flex-direction:column;gap:10px;margin-top:-34px}
+.acct-hd h2{font:700 32px/1.05 var(--f-display);padding-inline-end:48px}
+.acct-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--navy-line);border-radius:10px;overflow:hidden;background:var(--navy)}
+@media (max-width:560px){.acct-sum{grid-template-columns:minmax(0,1fr)}}
+.acct-sum div{background:var(--navy);color:var(--on-navy);padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0;border-inline-start:1px solid var(--navy-line)}
+.acct-sum div:first-child{border-inline-start:0}
+@media (max-width:560px){.acct-sum div{border-inline-start:0;border-top:1px solid var(--navy-line)}
+.acct-sum div:first-child{border-top:0}}
+.acct-sum .lab{font:500 12px/1.3 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--on-navy-2)}
+.acct-sum b{font:700 clamp(24px,3vw,30px)/1.05 var(--f-display);font-variant-numeric:tabular-nums}
+.acct-sum .due b{color:var(--amber)}
+.acct-sum .paid b{color:#7DDBA6}
+.acct .specs{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.acct tr.tot td{font-weight:600;background:var(--surface-2)}
+.acct-ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.acct-ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+:root[lang="ur"] .acct-hd h2{line-height:1.8}
+:root[lang="ur"] .acct-sum .lab{font-family:var(--f-ur);letter-spacing:0;text-transform:none;font-size:14px}
+:root[lang="ur"] .acct-sum b{font-family:var(--f-display);direction:ltr;unicode-bidi:isolate}
+:root[dir="rtl"] .own-bar{left:auto;right:calc(18px + env(safe-area-inset-right,0px))}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.ed .field{gap:4px}
+.ed .field label{font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.ed .field small{font-size:12.5px;color:var(--ink-3)}
+.ed .field.wide{grid-column:1 / -1}
+.acct .specs{align-self:stretch}
+:root[lang="ur"] .acct-sum b{text-align:right}
+[hidden]{display:none!important}
+.acct-sum.one{grid-template-columns:minmax(0,1fr)}
+.ma-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--on-navy)}.ma-brand img{border-radius:11px}
+.ma-brand b{display:block;font:700 23px/1.1 var(--f-display);white-space:nowrap}.ma-brand small{display:block;font-size:13.5px;color:var(--on-navy-2)}
+.top .top-acts{margin-inline-start:auto}
+#materials.band{padding-block:40px 64px}
+.ma-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px}.ma-foot h2{font:700 28px/1.15 var(--f-display)}.ma-foot p{margin-top:6px;color:var(--on-navy-2);max-width:60ch}
+.ma-acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}.ma-site{color:var(--on-navy);padding:10px 4px}
+:root[lang="ur"] .ma-foot h2,:root[lang="ur"] .ma-brand small{font-family:var(--f-ur);line-height:1.9}
+@media (max-width:440px){.ma-brand{gap:9px}.ma-brand b{font-size:19px}.top .top-acts{gap:8px}.top .lang button{padding:4px 7px}.ma-brand small{display:none}.ma-brand img{width:40px;height:40px}.top .btn.small{padding:7px 10px}}
+
+.la{padding-block:36px 64px;display:flex;flex-direction:column;gap:22px;max-width:640px}.la:has(.acct){max-width:900px}
+.la-h h1{font:700 clamp(34px,7vw,46px)/1.05 var(--f-display)}.la-h p{margin-top:10px;color:var(--ink-2);font-size:17px}
+.la-form{display:flex;flex-direction:column;gap:16px;padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.la-form input{width:100%;min-height:50px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);color:var(--ink);font-size:17px}
+.la-pw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.la-pw button{min-width:72px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);font-weight:500;cursor:pointer}
+.la-form .btn{min-height:52px;font-size:17px}
+.la-no{padding:4px 2px}.la-no h2{font:700 23px/1.2 var(--f-display)}.la-no p{margin:4px 0 14px;color:var(--ink-2)}
+.la .acct{padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.la .acct-hd{margin-top:0}.la .acct h3{margin-bottom:10px;font:700 21px/1.2 var(--f-display)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}.acct td.num{white-space:nowrap}footer{padding-block:22px}footer .ma-foot{justify-content:space-between;gap:4px 24px}body{display:flex;flex-direction:column;min-height:100dvh}#site{flex:1;display:flex;flex-direction:column}#site main{flex:1;width:100%}
+:root[lang="ur"] .la-h h1,:root[lang="ur"] .la-no h2,:root[lang="ur"] .la .acct h3,:root[lang="ur"] .ma-brand b{font-family:var(--f-ur);line-height:1.8}
+@media (max-width:560px){.la{padding-block:26px 48px}.la .acct,.la-form{padding:16px}}
+</style>
+</head>
+<body>
+<div id="site"></div>
+<script>(() => {
+'use strict';
+const SITE = {"name": "Naeem Builders", "name_ur": "نعیم بلڈرز", "phone": "+92 304 0695800", "whatsapp": "923040695800", "projects": [{"id": "garden-town-127a", "example": false, "name": "127-A, Garden Town Phase 2", "name_ur": "127-اے، گارڈن ٹاؤن فیز 2", "status": "ongoing", "contract": "labour", "type": "House", "type_ur": "گھر", "location": "", "location_ur": "", "marla": "", "floors": "", "beds": "", "baths": "", "coveredArea": "", "started": "", "handover": "", "progress": 60, "photos": [{"src": "photo:gt1", "caption": "Corner view: front elevation and plaster under way", "caption_ur": "کونے سے منظر: سامنے کا ڈیزائن اور پلستر جاری"}, {"src": "photo:gt2", "caption": "Front: arches and moulding on the upper floor", "caption_ur": "سامنے کا حصہ: اوپری منزل پر محرابیں اور مولڈنگ"}], "units": [], "login": {"id": "GT127A", "salt": "cgD+H/YleED3BvGmMO4TAw==", "iv": "DQVBxBv+XD29Ixvq", "it": 210000, "ct": "FitdOc3Qk9o5yUnPpnqoeHvm9SCmEEv1kONQP6QoEsj7AWOqY+shPOMQ90EoKuWe9SAX97Dp65Iyvi3HwQYTEUc41901DVDM26tyFX5neetoFACwbhLJWwV9gkDecwT2eWZpINzeOm0gRSiNdOMIIlrqaTV1"}}, {"id": "gulberg-city", "example": false, "name": "Gulberg City", "name_ur": "گلبرگ سٹی", "status": "ongoing", "contract": "labour", "type": "House", "type_ur": "گھر", "location": "", "location_ur": "", "marla": "", "floors": "", "beds": "", "baths": "", "coveredArea": "", "started": "", "handover": "", "progress": 20, "photos": [{"src": "photo:gc1", "caption": "Brickwork on site", "caption_ur": "سائٹ پر چنائی کا کام"}], "units": [], "login": {"id": "GULBERG1", "salt": "KVnnxAWbX8VunJxO4IVcHw==", "iv": "iaN+0Dl97+Ls8vGr", "it": 210000, "ct": "IwiM8ZSQ7G2/UBOgz0ZidLMY2QZpnhW864q1BBFvQo3HHJKLKFDujo7NM+zZnOVssiLdiPaaBveYhk6F+uxeka7Ip8jct0JPhbtLo96nHcnO8PCrdMomrtxdioAPvujo14y1iPPh1SrDkhrFXeI7LG5BTkUr"}}], "at": 1798279816168};
+const PHOTOS = {};
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const lsGet = (k, f) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : f; } catch (e) { return f; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } };
+const T = {
+  en: {acct: {title: 'Login', projTitle: 'Project login', projLede: 'If we are building your house, open your project account to see payments, the balance and progress.',
+    id: 'Project ID', pw: 'Password', open: 'Open my project', busy: 'Checking…', bad: 'The project ID or password is not right. Please check and try again.', need: 'Please enter your project ID and password.',
+    noCrypto: 'This browser cannot open project accounts. Please try a newer browser.',
+    appTitle: 'Keep your project on your phone', appText: 'Clients can install the login app and open their project from one icon.', appBtn: 'Get the login app', invTitle: 'Investors', invLede: 'Investors follow their money in our investor portal.', invBtn: 'Open the investor portal',
+    eyebrow: 'Your project account', total: 'Total amount', received: 'Received', balance: 'Balance due', paid: 'Paid in full',
+    client: 'Client', rate: 'Labour rate', area: 'Covered area', agreed: 'Agreed amount', updated: 'Last updated', perSqft: 'per sq ft',
+    payments: 'Payments received', date: 'Date', amount: 'Amount', detail: 'Details', extras: 'Extra work', work: 'Work', totalRow: 'Total',
+    note: 'Note from our office', empty: 'Your account details will appear here once our office adds them.', photos: 'Photos from site',
+    ask: 'Ask about my account', signOut: 'Sign out', clientLogin: 'Client login'}, projects: {eyebrow: 'Our work', title: 'Projects', lede: 'Homes we have handed over, are building now, and are planning next.',
+      all: 'All', ongoing: 'Under construction', completed: 'Completed', upcoming: 'Upcoming', view: 'View project', done: 'complete', handover: 'Handover', started: 'Started',
+      none: 'No projects in this group yet.', example: 'Example', contract: {labour: 'Labour rate', turnkey: 'Turnkey', own: 'Our own project'}}, d: {progress: 'Progress'}, sqft: 'sq ft',
+    wa: {hello: 'Hello {co},', acct: 'I am the client of project {p} (ID {id}). I have a question about my account.', need: 'You are building my house. Please send me my project login.'},
+    top: {name: 'Project login', by: 'Naeem Builders', get: 'Install', title: 'See how your house is going', lede: 'For owners whose house Naeem Builders is building. Open your project to see the progress, your payments and the balance.', show: 'Show', hide: 'Hide', noLogin: 'No login yet?', noText: 'If we are building your house, ask our office for your project ID and password.', askLogin: 'Ask for my login', site: 'Naeem Builders website'}},
+  ur: {acct: {title: 'لاگ اِن', projTitle: 'پروجیکٹ لاگ اِن', projLede: 'اگر ہم آپ کا گھر بنا رہے ہیں تو ادائیگیاں، بقایا اور پیش رفت دیکھنے کے لیے اپنا پروجیکٹ اکاؤنٹ کھولیں۔',
+    id: 'پروجیکٹ آئی ڈی', pw: 'پاس ورڈ', open: 'میرا پروجیکٹ کھولیں', busy: 'چیک ہو رہا ہے…', bad: 'پروجیکٹ آئی ڈی یا پاس ورڈ درست نہیں۔ براہِ کرم دوبارہ چیک کریں۔', need: 'براہِ کرم پروجیکٹ آئی ڈی اور پاس ورڈ لکھیں۔',
+    noCrypto: 'یہ براؤزر پروجیکٹ اکاؤنٹ نہیں کھول سکتا۔ براہِ کرم نیا براؤزر استعمال کریں۔',
+    appTitle: 'اپنا پروجیکٹ فون پر رکھیں', appText: 'کلائنٹس لاگ اِن ایپ انسٹال کر کے ایک آئیکن سے اپنا پروجیکٹ کھول سکتے ہیں۔', appBtn: 'لاگ اِن ایپ حاصل کریں', invTitle: 'سرمایہ کار', invLede: 'سرمایہ کار اپنی رقم ہمارے انویسٹر پورٹل میں دیکھتے ہیں۔', invBtn: 'انویسٹر پورٹل کھولیں',
+    eyebrow: 'آپ کا پروجیکٹ اکاؤنٹ', total: 'کل رقم', received: 'وصول شدہ', balance: 'بقایا', paid: 'مکمل ادائیگی',
+    client: 'کلائنٹ', rate: 'لیبر ریٹ', area: 'کورڈ ایریا', agreed: 'طے شدہ رقم', updated: 'آخری اپ ڈیٹ', perSqft: 'فی مربع فٹ',
+    payments: 'وصول شدہ ادائیگیاں', date: 'تاریخ', amount: 'رقم', detail: 'تفصیل', extras: 'اضافی کام', work: 'کام', totalRow: 'کل',
+    note: 'دفتر کی طرف سے نوٹ', empty: 'دفتر کی طرف سے تفصیلات شامل ہوتے ہی آپ کا اکاؤنٹ یہاں نظر آئے گا۔', photos: 'سائٹ کی تصاویر',
+    ask: 'اپنے اکاؤنٹ کے بارے میں پوچھیں', signOut: 'لاگ آؤٹ', clientLogin: 'کلائنٹ لاگ اِن'}, projects: {eyebrow: 'ہمارا کام', title: 'منصوبے', lede: 'وہ گھر جو ہم حوالے کر چکے ہیں، جو زیرِ تعمیر ہیں، اور جو آگے آ رہے ہیں۔',
+      all: 'تمام', ongoing: 'زیرِ تعمیر', completed: 'مکمل', upcoming: 'آنے والے', view: 'منصوبہ دیکھیں', done: 'مکمل', handover: 'حوالگی', started: 'آغاز',
+      none: 'اس زمرے میں ابھی کوئی منصوبہ نہیں۔', example: 'مثال', contract: {labour: 'لیبر ریٹ', turnkey: 'ٹرن کی', own: 'ہمارا اپنا منصوبہ'}}, d: {progress: 'پیش رفت'}, sqft: 'مربع فٹ',
+    wa: {hello: 'السلام علیکم {co}،', acct: 'میں پروجیکٹ {p} (آئی ڈی {id}) کا کلائنٹ ہوں۔ مجھے اپنے اکاؤنٹ کے بارے میں ایک سوال پوچھنا ہے۔', need: 'آپ میرا گھر بنا رہے ہیں۔ براہِ کرم مجھے میرا پروجیکٹ لاگ اِن بھیج دیں۔'},
+    top: {name: 'پروجیکٹ لاگ اِن', by: 'نعیم بلڈرز', get: 'انسٹال', title: 'دیکھیں آپ کا گھر کہاں تک پہنچا', lede: 'ان مالکان کے لیے جن کا گھر نعیم بلڈرز بنا رہے ہیں۔ اپنا پروجیکٹ کھول کر پیش رفت، ادائیگیاں اور بقایا دیکھیں۔', show: 'دکھائیں', hide: 'چھپائیں', noLogin: 'ابھی لاگ اِن نہیں ملا؟', noText: 'اگر ہم آپ کا گھر بنا رہے ہیں تو دفتر سے اپنی پروجیکٹ آئی ڈی اور پاس ورڈ لے لیں۔', askLogin: 'میرا لاگ اِن منگوائیں', site: 'نعیم بلڈرز کی ویب سائٹ'}}
+};
+let lang = lsGet('nbw:lang', 'en') === 'ur' ? 'ur' : 'en';
+const L = () => T[lang];
+const pick = (o, k) => (lang === 'ur' && o[k + '_ur']) ? o[k + '_ur'] : (o[k] || '');
+const fill = (s, m) => String(s).replace(/\{(\w+)\}/g, (_, k) => m[k] ?? '');
+const group = n => { const [i] = Math.abs(Math.round(n)).toFixed(0).split('.'); const head = i.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ','); return (head ? head + ',' : '') + i.slice(-3); };
+const rs = n => 'Rs ' + group(n);
+const ICON = {"wa": "<path d=\"M4 20l1.3-4A8 8 0 1 1 8 18.7z\"/><path d=\"M9 9.5c.3 1.8 1.7 3.7 3.6 4.6l1.2-1.1 1.9.8-.3 1.6c-3.3.2-7.5-3.6-7.2-7.1L9.7 8l.9 1.8z\"/>", "lock": "<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"9.5\" rx=\"1.6\"/><path d=\"M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5\"/>", "dl": "<path d=\"M12 4v11M7.5 11L12 15.5 16.5 11\"/><path d=\"M5 19.5h14\"/>"};
+const ic = k => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON[k]}</svg>`;
+const st = {login: {view: 'form', id: lsGet('nbl:id', ''), err: '', busy: false, acct: null, pid: null}};
+const waDigits = () => String(SITE.whatsapp || '').replace(/\D/g, '');
+const waLink = text => waDigits() ? `https://wa.me/${waDigits()}?text=${encodeURIComponent(text)}` : '';
+const coName = () => pick(SITE, 'name');
+const inApp = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
+const normId = s => String(s || '').trim().toLowerCase().replace(/\s+/g, '');
+const normPw = s => String(s || '').trim().toLowerCase().replace(/\s+/g, '');
+const b64e = buf => { const a = new Uint8Array(buf); let s = ''; for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000)); return btoa(s); };
+const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const cryptoOK = () => !!(window.crypto && crypto.subtle && window.TextEncoder);
+async function vaultKey(pass, salt, it) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name: 'PBKDF2', salt, iterations: it, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']);
+}
+async function sealJSON(obj, pass) {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), it = 210000;
+  const ct = await crypto.subtle.encrypt({name: 'AES-GCM', iv}, await vaultKey(pass, salt, it), new TextEncoder().encode(JSON.stringify(obj)));
+  return {salt: b64e(salt), iv: b64e(iv), it, ct: b64e(ct)};
+}
+async function openJSON(box, pass) {
+  const pt = await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64d(box.iv)}, await vaultKey(pass, b64d(box.salt), box.it || 210000), b64d(box.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+// the money in an account
+function acctSums(a) {
+  const num = v => Number(String(v ?? '').replace(/,/g, '')) || 0;
+  const base = num(a.agreed) || num(a.rate) * num(a.area), extras = (a.extras || []).reduce((s, x) => s + num(x.amount), 0);
+  const received = (a.payments || []).reduce((s, x) => s + num(x.amount), 0), total = base + extras;
+  return {base, extras, total, received, balance: total - received, num};
+}
+
+function acctHTML() {
+  const t = L().acct, L0 = st.login, a = L0.acct || {}, p = SITE.projects.find(x => x.id === L0.pid) || {};
+  const s = acctSums(a), prog = Math.max(0, Math.min(100, Number(p.progress) || 0)), m = v => rs(s.num(v));
+  const has = s.total || s.received || (a.payments || []).length || a.note || a.client;
+  const ask = waLink(fill(L().wa.hello, {co: coName()}) + ' ' + fill(L().wa.acct, {p: pick(p, 'name'), id: p.login ? p.login.id : ''}));
+  const photos = (p.photos || []).filter(phSrc);
+  const spec = [[t.client, a.client], [t.rate, s.num(a.rate) ? `Rs ${group(s.num(a.rate))} ${t.perSqft}` : ''], [t.area, s.num(a.area) ? `${group(s.num(a.area))} ${L().sqft}` : ''],
+    [t.agreed, s.num(a.agreed) ? m(a.agreed) : ''], [t.updated, a.updated]].filter(r => r[1]);
+  const pays = (a.payments || []).filter(x => s.num(x.amount) || x.note);
+  const extras = (a.extras || []).filter(x => s.num(x.amount) || x.text);
+  return `<div class="acct">
+    <div class="acct-hd"><p class="eyebrow">${esc(t.eyebrow)}</p><h2 id="dlg-t">${esc(pick(p, 'name'))}</h2>
+      <div class="meta-row"><span class="pill ${esc(p.status || '')}">${esc(statusLabel(p.status))}</span>${contractTag(p)}</div>
+      ${p.status === 'ongoing' ? `<div class="prog"><div class="row"><span>${esc(L().d.progress)}</span><b class="ltr">${prog}% ${esc(L().projects.done)}</b></div><div class="track"><div class="fill" style="width:${prog}%"></div></div></div>` : ''}</div>
+    ${has ? `<div class="acct-sum${s.base ? '' : ' one'}">${s.base ? `<div><span class="lab">${esc(t.total)}</span><b class="ltr">${rs(s.total)}</b></div>` : ''}<div><span class="lab">${esc(t.received)}</span><b class="ltr">${rs(s.received)}</b></div>${s.base ? `
+      <div class="${s.balance <= 0 && s.total ? 'paid' : 'due'}"><span class="lab">${esc(t.balance)}</span><b class="ltr">${s.balance <= 0 && s.total ? esc(t.paid) : rs(s.balance)}</b></div>` : ''}</div>` : `<p class="lnote">${esc(t.empty)}</p>`}
+    ${spec.length ? `<dl class="specs">${spec.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
+    ${pays.length ? `<section><h3>${esc(t.payments)}</h3><div class="tbl-wrap"><table><thead><tr><th>${esc(t.date)}</th><th>${esc(t.detail)}</th><th class="num">${esc(t.amount)}</th></tr></thead><tbody>${pays.map(x => `<tr><td class="ltr">${esc(x.date)}</td><td>${esc(x.note)}</td><td class="num ltr">${m(x.amount)}</td></tr>`).join('')}<tr class="tot"><td colspan="2">${esc(t.totalRow)}</td><td class="num ltr">${rs(s.received)}</td></tr></tbody></table></div></section>` : ''}
+    ${extras.length ? `<section><h3>${esc(t.extras)}</h3><div class="tbl-wrap"><table><thead><tr><th>${esc(t.work)}</th><th class="num">${esc(t.amount)}</th></tr></thead><tbody>${extras.map(x => `<tr><td>${esc(x.text)}</td><td class="num ltr">${m(x.amount)}</td></tr>`).join('')}</tbody></table></div></section>` : ''}
+    ${a.note ? `<section><h3>${esc(t.note)}</h3><p class="lnote">${esc(a.note)}</p></section>` : ''}
+    ${photos.length ? `<section><h3>${esc(t.photos)}</h3><div class="acct-ph">${photos.map(ph => `<img src="${esc(phSrc(ph))}" alt="${esc(phCap(ph) || pick(p, 'name'))}" loading="lazy">`).join('')}</div></section>` : ''}
+    <div class="acts">${ask ? `<a class="btn amber" href="${esc(ask)}" target="_blank" rel="noopener">${ic('wa')}${esc(t.ask)}</a>` : ''}<button type="button" class="btn line" data-act="lg-out">${esc(t.signOut)}</button></div>
+  </div>`;
+}
+
+
+const statusLabel = s => L().projects[s] || s;
+
+const contractTag = p => p.contract && L().projects.contract[p.contract] ? `<span class="ctag ${esc(p.contract)}">${esc(L().projects.contract[p.contract])}</span>` : '';
+
+const phSrc = ph => { const s = typeof ph === 'string' ? ph : (ph && ph.src) || ''; return s.startsWith('photo:') ? PHOTOS[s.slice(6)] || '' : s; };
+const phCap = ph => typeof ph === 'string' ? '' : pick(ph || {}, 'caption');
+
+function formHTML() {
+  const t = L().acct, x = L().top, L0 = st.login;
+  return `<div class="la-h"><h1>${esc(x.title)}</h1><p>${esc(x.lede)}</p></div>
+    <form class="la-form" id="lg-form" novalidate>
+      <div class="field"><label for="lg-id">${esc(t.id)}</label><input type="text" id="lg-id" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(L0.id)}"></div>
+      <div class="field"><label for="lg-pw">${esc(t.pw)}</label><div class="la-pw"><input type="password" id="lg-pw" name="password" autocomplete="current-password" autocapitalize="none" spellcheck="false"><button type="button" data-act="show">${esc(x.show)}</button></div></div>
+      ${L0.err ? `<p class="err" role="alert">${esc(L0.err)}</p>` : ''}
+      <button type="submit" class="btn amber"${L0.busy ? ' disabled' : ''}>${ic('lock')}${esc(L0.busy ? t.busy : t.open)}</button></form>
+    <div class="la-no"><h2>${esc(x.noLogin)}</h2><p>${esc(x.noText)}</p><a class="btn line" href="${esc(waLink(fill(L().wa.hello, {co: coName()}) + ' ' + L().wa.need))}" target="_blank" rel="noopener">${ic('wa')}${esc(x.askLogin)}</a></div>`;
+}
+function render() {
+  const t = L().top;
+  document.documentElement.lang = lang; document.documentElement.dir = lang === 'ur' ? 'rtl' : 'ltr';
+  if (lang === 'ur' && !$('#ur-font')) { const l = document.createElement('link'); l.id = 'ur-font'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap'; document.head.appendChild(l); }
+  $('#site').innerHTML = `<header class="top"><div class="wrap"><a class="ma-brand" href="login"><img src="login-icon-192.png" alt="" width="46" height="46"><span><b>${esc(t.name)}</b><small>${esc(t.by)}</small></span></a>
+      <div class="top-acts"><div class="lang" role="group" aria-label="Language"><button type="button" data-act="lang" data-l="en" aria-pressed="${lang === 'en'}">EN</button><button type="button" class="ur" data-act="lang" data-l="ur" aria-pressed="${lang === 'ur'}" lang="ur">اردو</button></div>${inApp() || !window.NBInstall ? '' : `<button type="button" class="btn amber small" data-act="install">${ic('dl')}${esc(t.get)}</button>`}</div></div></header>
+    <main class="wrap la">${st.login.view === 'acct' ? acctHTML() : formHTML()}</main>
+    <footer><div class="wrap ma-foot"><a class="ma-site ltr" href="tel:${esc(SITE.phone.replace(/[^\d+]/g, ''))}">${esc(SITE.phone)}</a><a class="ma-site" href="./">${esc(t.site)}</a></div></footer>`;
+}
+async function doLogin() {
+  const t = L().acct, L0 = st.login; if (L0.busy) return;
+  const id = $('#lg-id').value, pw = $('#lg-pw').value; L0.id = id;
+  const fail = (msg, f) => { L0.busy = false; L0.err = msg; render(); $(f).focus(); };
+  if (!normId(id) || !normPw(pw)) return fail(t.need, normId(id) ? '#lg-pw' : '#lg-id');
+  if (!cryptoOK()) return fail(t.noCrypto, '#lg-id');
+  L0.busy = true; L0.err = ''; const b = $('#lg-form [type="submit"]'); b.disabled = true; b.lastChild.textContent = t.busy;
+  await fresh;   // the newest payments and progress, when the internet answers
+  const p = SITE.projects.find(x => x.login && normId(x.login.id) === normId(id));
+  let acct = null;
+  if (p) { try { acct = await openJSON(p.login, normPw(pw)); } catch (e) { acct = null; } } else await new Promise(r => setTimeout(r, 400));   // the same wait whether or not the ID exists
+  if (!acct) return fail(t.bad, '#lg-pw');
+  lsSet('nbl:id', String(p.login.id));   // only the ID is remembered on this phone, never the password
+  Object.assign(L0, {view: 'acct', acct, pid: p.id, busy: false, id: p.login.id}); render(); scrollTo(0, 0);
+  loadPhotos(p);
+}
+// site photos live at the end of the website page: fetched only after the login is right
+async function loadPhotos(p) {
+  try {
+    const want = (p.photos || []).map(x => x.src || '').filter(s => s.startsWith('photo:')).map(s => s.slice(6)).filter(k => !PHOTOS[k]); if (!want.length) return;
+    const s = await (await fetch('./')).text(), A = '<script id="nb-photos" type="application/json">', i = s.lastIndexOf(A); if (i < 0) return;
+    const all = JSON.parse(s.slice(i + A.length, s.indexOf('<\/script>', i))); want.forEach(k => { if (all[k]) PHOTOS[k] = all[k]; });
+    if (st.login.view === 'acct' && st.login.pid === p.id) { const y = scrollY; render(); scrollTo(0, y); }
+  } catch (e) { /* the account shows without photos */ }
+}
+document.addEventListener('submit', e => { if (e.target.id === 'lg-form') { e.preventDefault(); doLogin(); } });
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) return; const a = el.dataset.act;
+  if (a === 'lang') { const i = $('#lg-id'); if (i) st.login.id = i.value; st.login.err = ''; lang = el.dataset.l; lsSet('nbw:lang', lang); render(); }
+  else if (a === 'install') NBInstall.open();
+  else if (a === 'show') { const f = $('#lg-pw'), on = f.type === 'password'; f.type = on ? 'text' : 'password'; el.textContent = on ? L().top.hide : L().top.show; }
+  else if (a === 'lg-out') { Object.assign(st.login, {view: 'form', acct: null, pid: null, err: ''}); render(); scrollTo(0, 0); }
+});
+const saved = lsGet('nbl:site', null); if (saved && Array.isArray(saved.projects) && saved.at > SITE.at) Object.assign(SITE, saved);
+render();
+/* projects, progress and locked accounts are kept on the main website: read just the top of that page */
+const fresh = Promise.race([new Promise(r => setTimeout(r, 6000)), (async () => {
+  try {
+    const stop = new AbortController(), r = await fetch('./?live', {signal: stop.signal, cache: 'no-cache'}); if (!r.ok) return;
+    const rd = r.body.getReader(), dec = new TextDecoder(), A = '<script id="nb-data" type="application/json">'; let s = '', at = -1, end = -1;
+    while (end < 0 && s.length < 600000) { const {done, value} = await rd.read(); if (done) break; s += dec.decode(value, {stream: true}); if (at < 0) at = s.indexOf(A); if (at >= 0) end = s.indexOf('<\/script>', at); }
+    stop.abort(); if (end < 0) return;
+    const d = JSON.parse(s.slice(at + A.length, end)); if (!Array.isArray(d.projects)) return;
+    SITE.projects = d.projects.filter(p => p.login); ['phone', 'whatsapp'].forEach(k => { if (d[k]) SITE[k] = d[k]; });
+    lsSet('nbl:site', {projects: SITE.projects, phone: SITE.phone, whatsapp: SITE.whatsapp, at: Date.now()});
+  } catch (e) { /* the saved copy stays */ }
+})()]);
+})();
+</script>
+</body>
+</html>

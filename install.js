@@ -3,19 +3,19 @@
    or the two steps to follow where the browser has no install button of its own (iPhone, scanner apps). */
 (() => {
   const meta = document.querySelector('meta[name="nb-install"]'); if (!meta) return;
-  const NAME = meta.content, HOME = 'https://naeemdev8-dev.github.io/naeembuilders/';
-  const root = new URL('.', document.currentScript.src), sub = (/\/(materials|login|books)\//.exec(location.pathname) || ['', ''])[1], dir = sub ? sub + '/' : '';
+  const NAME = meta.content, HOME = 'https://naeembuilders.naeemdev8.workers.dev/';
+  const root = new URL('.', document.currentScript.src), sub = (/\/(materials|login|books)(\.html)?$/.exec(location.pathname) || ['', ''])[1], pre = sub ? sub + '-' : '', file = sub || 'app';
   const app = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
-  const elsewhere = /\.workers\.dev$/.test(location.hostname);   // the second copy of the site: installs always come from the main address
+  const elsewhere = /\.github\.io$/.test(location.hostname);   // the second copy of the site: installs always come from the main address
   if (elsewhere) { const m = document.querySelector('link[rel="manifest"]'); if (m) m.remove(); }
   // the app's address is index.html, so that the Materials and Login apps beside it stay separate apps
-  else if (/^https?:$/.test(location.protocol) && location.pathname === root.pathname && !sub && !/claude/i.test(location.hostname)) { try { history.replaceState(history.state, '', 'index.html' + location.search + location.hash); } catch (e) { /* keep the address */ } }
+  else if (/^https?:$/.test(location.protocol) && location.pathname !== root.pathname + file && !/claude/i.test(location.hostname)) { try { history.replaceState(history.state, '', file + location.search + location.hash); } catch (e) { /* keep the address */ } }
   if ('serviceWorker' in navigator && !elsewhere && !/claude/i.test(location.hostname)) addEventListener('load', () => navigator.serviceWorker.register(new URL('sw.js', root), {scope: root.pathname}).catch(() => {}));
   let ask = null, box = null;
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; if (box) draw(); });
   addEventListener('appinstalled', () => { ask = null; if (box) draw('done'); });
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const icon = new URL(dir + 'icon-192.png', root).href;
+  const icon = new URL(pre + 'icon-192.png', root).href;
   const steps = () => ios
     ? ['Tap the Share button (a square with an arrow) in Safari.', 'Choose “Add to Home Screen”, then tap Add.']
     : ['Open the browser menu (three dots at the top right).', 'Tap “Install app” or “Add to Home screen”.'];
@@ -26,7 +26,7 @@
     box.querySelector('h2').textContent = done ? `${NAME} is on your phone` : `Install ${NAME}`;
     box.querySelector('p').textContent = done ? 'Open it any time from the icon on your home screen.' : ask || elsewhere ? 'It puts an icon on your home screen. Free, and it takes almost no space.' : 'Two steps put the icon on your home screen:';
     const ol = box.querySelector('ol'); if (ol) steps().forEach(s => { const li = document.createElement('li'); li.textContent = s; ol.append(li); });
-    const a = box.querySelector('a.nbi-b'); if (a) a.href = HOME + dir + 'index.html' + '#install';
+    const a = box.querySelector('a.nbi-b'); if (a) a.href = HOME + file + '#install';
     const b = box.querySelector('.nbi-b') || box.querySelector('.nbi-x'); b.focus();
   }
   function close() { if (box) { box.remove(); box = null; if (location.hash === '#install') history.replaceState(history.state, '', location.pathname + location.search); } }

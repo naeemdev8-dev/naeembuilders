@@ -2,9 +2,9 @@
  "name": "Naeem Builders",
  "short_name": "Naeem Builders",
  "description": "Building prices, house maps and projects in Gujranwala.",
- "id": "index.html",
- "start_url": "index.html",
- "scope": "index.html",
+ "id": "/app",
+ "start_url": "app",
+ "scope": "app",
  "icons": [
   {
    "src": "icon-192.png",
