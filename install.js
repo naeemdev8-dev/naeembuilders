@@ -6,7 +6,7 @@
   const NAME = meta.content, HOME = 'https://naeembuilders.naeemdev8.workers.dev/';
   const root = new URL('.', document.currentScript.src), sub = (/\/(materials|login|books)(\.html)?$/.exec(location.pathname) || ['', ''])[1], pre = sub ? sub + '-' : '', file = sub || 'app';
   const app = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
-  const elsewhere = /\.github\.io$/.test(location.hostname);   // the second copy of the site: installs always come from the main address
+  const elsewhere = false;   // the site is at two addresses (Cloudflare and GitHub) and the apps install from either one
   if (elsewhere) { const m = document.querySelector('link[rel="manifest"]'); if (m) m.remove(); }
   // the app's address is index.html, so that the Materials and Login apps beside it stay separate apps
   else if (/^https?:$/.test(location.protocol) && location.pathname !== root.pathname + file && !/claude/i.test(location.hostname)) { try { history.replaceState(history.state, '', file + location.search + location.hash); } catch (e) { /* keep the address */ } }
